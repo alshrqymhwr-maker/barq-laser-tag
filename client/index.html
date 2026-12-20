@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#05070f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <title>Barq Laser Tag</title>
+</head>
+<body>
+<div id="app">
+  <video id="video" playsinline muted autoplay></video>
+  <div id="noCam" class="hide"></div>
+  <canvas id="fx"></canvas>
+
+  <!-- Everything below is the DOM overlay (also used as WebXR dom-overlay root) -->
+  <div id="overlay">
+
+    <!-- HOME -->
+    <section id="home" class="screen">
+      <div class="logo">
+        <div class="mark"><span class="b">BARQ</span><span class="r">LASER TAG</span></div>
+        <p class="tag">ليزر تاغ بالكاميرا — لاعبين على نفس الواي فاي</p>
+      </div>
+      <div class="panel">
+        <label for="name">اسمك</label>
+        <input id="name" class="field" maxlength="14" autocomplete="off" placeholder="مثلاً: فهد">
+        <button id="btnCreate" class="btn blue">إنشاء غرفة</button>
+        <div class="or"><span>أو</span></div>
+        <label for="code">رمز الغرفة (٦ أرقام)</label>
+        <div class="join">
+          <input id="code" class="field code" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" autocomplete="off">
+          <button id="btnJoin" class="btn red">انضمام</button>
+        </div>
+        <label class="xr hide" id="xrRow"><input type="checkbox" id="useXR"> وضع AR الحقيقي (ARCore — تجريبي)</label>
+        <p id="homeErr" class="err hide"></p>
+      </div>
+      <p class="status"><i id="dot"></i><span id="netText">جارِ الاتصال بالخادم…</span></p>
+    </section>
+
+    <!-- LOBBY -->
+    <section id="lobby" class="screen hide">
+      <div class="panel center">
+        <p class="small">رمز الغرفة</p>
+        <div id="roomCode" class="roomcode">------</div>
+        <p id="lobbyText" class="small">بانتظار اللاعب الثاني يدخل الرمز…</p>
+        <div id="lobbyPlayers" class="plist"></div>
+      </div>
+      <div class="panel" id="calib">
+        <p class="h">معايرة الهدف 🎯</p>
+        <p class="small" id="calibHelp">خصمك يلبس أو يمسك شي بلون واضح. وجّه الدائرة عليه واضغط "معايرة".</p>
+        <div class="calrow">
+          <div class="swatch" id="liveSwatch" title="اللون تحت الدائرة"></div>
+          <button id="btnCal" class="btn small blue">معايرة على الهدف</button>
+        </div>
+        <div class="calrow">
+          <button class="btn small ghost" data-preset="red">هدف أحمر</button>
+          <button class="btn small ghost" data-preset="blue">هدف أزرق</button>
+        </div>
+        <p class="small" id="calState"></p>
+      </div>
+      <button id="btnReady" class="btn blue big" disabled>جاهز</button>
+      <button id="btnLeave" class="btn ghost">خروج</button>
+    </section>
+
+    <!-- HUD -->
+    <section id="hud" class="hide">
+      <div class="top">
+        <div class="pbar me"><div class="nm" id="myName">أنت</div><div class="bar"><i id="myHp"></i></div><div class="num" id="myHpN">100</div></div>
+        <div class="clock"><div id="timer">03:00</div><div class="score"><b id="myScore">0</b> : <b id="opScore">0</b></div></div>
+        <div class="pbar op"><div class="nm" id="opName">الخصم</div><div class="bar"><i id="opHp"></i></div><div class="num" id="opHpN">100</div></div>
+      </div>
+      <div id="cross" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30"/><path d="M50 4v22M50 74v22M4 50h22M74 50h22"/><circle class="dotc" cx="50" cy="50" r="3"/></svg>
+        <span id="lock">TARGET</span>
+      </div>
+      <div id="hitmark" aria-hidden="true"></div>
+      <div id="floaters"></div>
+      <div id="vignette"></div>
+      <div id="banner" class="hide"></div>
+      <div class="bottom">
+        <button id="btnReload" class="round">RELOAD</button>
+        <div class="ammo"><div id="ammoN">20<small>/20</small></div><div id="cells"></div></div>
+        <button id="btnFire" class="round fire">FIRE</button>
+      </div>
+      <button id="btnCal2" class="mini" aria-label="معايرة">🎯</button>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <div id="countdown" class="hide"></div>
+
+    <!-- END -->
+    <section id="end" class="screen hide">
+      <div class="panel center">
+        <div id="endTitle" class="endtitle">فزت!</div>
+        <div id="endScore" class="endscore">0 : 0</div>
+        <div id="endStats" class="stats"></div>
+        <p id="endWait" class="small"></p>
+      </div>
+      <button id="btnRematch" class="btn blue big">إعادة المباراة</button>
+      <button id="btnExit" class="btn ghost">الخروج</button>
+    </section>
+
+    <div id="toast" class="hide"></div>
+  </div>
+
+  <div id="rotate"><div>↻</div><p>اللعبة بالوضع العمودي فقط<br>لف الجوال</p></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
